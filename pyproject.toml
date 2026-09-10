@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs2-content-data-pipeline"
+version = "0.2.0"
+description = "A reproducible, metadata-backed match analytics pipeline with quality gates, lineage, recovery, and BI marts."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Anton Soltan" },
+]
+keywords = [
+    "analytics-engineering",
+    "bi",
+    "data-pipeline",
+    "data-engineering",
+    "data-quality",
+    "data-lineage",
+    "etl",
+    "power-bi",
+    "sqlite",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2,<2",
+    "pytest>=8,<10",
+]
+
+[project.scripts]
+content-pipeline = "content_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+content_pipeline = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

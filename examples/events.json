@@ -1,0 +1,33 @@
+[
+  {
+    "source_key": "faceit-synthetic-001:player-alpha",
+    "source_version": 1,
+    "match_id": "faceit-synthetic-001",
+    "player_id": "player-alpha",
+    "player": "player-alpha",
+    "map": "de_mirage",
+    "played_at": "2026-01-12T18:30:00+00:00",
+    "match_round_count": 24,
+    "events": [
+      {"event_id": "syn-001-e01", "round": 1, "type": "kill", "headshot": true},
+      {"event_id": "syn-001-e02", "round": 1, "type": "kill", "headshot": false},
+      {"event_id": "syn-001-e03", "round": 2, "type": "assist", "headshot": false},
+      {"event_id": "syn-001-e04", "round": 3, "type": "kill", "headshot": true}
+    ]
+  },
+  {
+    "source_key": "faceit-synthetic-002:player-beta",
+    "source_version": 1,
+    "match_id": "faceit-synthetic-002",
+    "player_id": "player-beta",
+    "player": "player-beta",
+    "map": "de_dust2",
+    "played_at": "2026-01-13T20:00:00+00:00",
+    "match_round_count": 21,
+    "events": [
+      {"event_id": "syn-002-e01", "round": 4, "type": "kill", "headshot": false},
+      {"event_id": "syn-002-e02", "round": 4, "type": "kill", "headshot": true},
+      {"event_id": "syn-002-e03", "round": 5, "type": "assist", "headshot": false}
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+Published Jobs =
+CALCULATE(
+    COUNTROWS(pipeline_health),
+    pipeline_health[lifecycle_state] = "published"
+)
+
+Failed Jobs =
+CALCULATE(
+    COUNTROWS(pipeline_health),
+    pipeline_health[lifecycle_state] = "failed"
+)
+
+Publish Rate =
+DIVIDE(
+    [Published Jobs],
+    COUNTROWS(pipeline_health)
+)
+
+Weighted Kills per Round =
+DIVIDE(
+    SUM(fact_content_performance[kills]),
+    SUM(fact_content_performance[round_count])
+)
+
+Weighted Headshot Percent =
+DIVIDE(
+    SUM(fact_content_performance[headshots]),
+    SUM(fact_content_performance[kills])
+)
+
+Failed Attempt Rate =
+DIVIDE(
+    SUM(fact_pipeline_stage_attempt[is_failed]),
+    COUNTROWS(fact_pipeline_stage_attempt)
+)
+
+Abandoned Attempt Rate =
+DIVIDE(
+    SUM(fact_pipeline_stage_attempt[is_abandoned]),
+    COUNTROWS(fact_pipeline_stage_attempt)
+)
+
+Jobs Requiring Retry =
+CALCULATE(
+    DISTINCTCOUNT(fact_pipeline_stage_attempt[job_id]),
+    fact_pipeline_stage_attempt[is_retry] = 1
+)
+
+Recovered via Retry =
+CALCULATE(
+    COUNTROWS(pipeline_health),
+    pipeline_health[recovered_via_retry] = 1
+)
+
+Retry Attempts =
+SUM(fact_pipeline_stage_attempt[is_retry])
+
+Reprocessed Attempts =
+SUM(fact_pipeline_stage_attempt[is_reprocess])
+
+Source Revision Attempts =
+SUM(fact_pipeline_stage_attempt[is_source_revision])
+
+Lease Reclaim Attempts =
+SUM(fact_pipeline_stage_attempt[is_reclaim])
+
+Retry Attempt Rate =
+DIVIDE(
+    [Retry Attempts],
+    COUNTROWS(fact_pipeline_stage_attempt)
+)
+
+Lease Reclaim Rate =
+DIVIDE(
+    [Lease Reclaim Attempts],
+    COUNTROWS(fact_pipeline_stage_attempt)
+)
+
+P95 Stage Duration Seconds =
+VAR CompletedAttempts =
+    FILTER(
+        fact_pipeline_stage_attempt,
+        NOT ISBLANK(fact_pipeline_stage_attempt[duration_seconds])
+    )
+VAR CompletedCount = COUNTROWS(CompletedAttempts)
+VAR NearestRank = CEILING(0.95 * CompletedCount, 1)
+RETURN
+IF(
+    CompletedCount = 0,
+    BLANK(),
+    MAXX(
+        TOPN(
+            NearestRank,
+            CompletedAttempts,
+            fact_pipeline_stage_attempt[duration_seconds],
+            ASC
+        ),
+        fact_pipeline_stage_attempt[duration_seconds]
+    )
+)
+
+DQ Blocked Jobs =
+CALCULATE(
+    COUNTROWS(pipeline_health),
+    pipeline_health[lifecycle_state] = "failed",
+    pipeline_health[failure_kind] = "data_quality"
+)
+
+Other Failed Jobs =
+CALCULATE(
+    COUNTROWS(pipeline_health),
+    pipeline_health[lifecycle_state] = "failed",
+    pipeline_health[failure_kind] <> "data_quality"
+)
