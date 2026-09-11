@@ -21,6 +21,7 @@ IGNORED_DIRS = {
 }
 REQUIRED_PATHS = {
     ".env.example",
+    ".gitattributes",
     ".github/workflows/ci.yml",
     ".github/dependabot.yml",
     "CONTRIBUTING.md",
@@ -55,6 +56,7 @@ FORBIDDEN_PUBLIC_PATHS = {
 }
 ALLOWED_TOP_LEVEL = {
     ".env.example",
+    ".gitattributes",
     ".github",
     ".gitignore",
     "CONTRIBUTING.md",
@@ -100,7 +102,7 @@ TEXT_SUFFIXES = {
     ".yml",
     ".yaml",
 }
-TEXT_NAMES = {".env.example", ".gitignore", "LICENSE"}
+TEXT_NAMES = {".env.example", ".gitattributes", ".gitignore", "LICENSE"}
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 WINDOWS_ABSOLUTE_PATH = re.compile(r"(?i)\b[a-z]:[\\/]")
 UNIX_HOME_PATH = re.compile(r"(?<![\w/])/(?:home|Users)/[A-Za-z0-9._-]+/")

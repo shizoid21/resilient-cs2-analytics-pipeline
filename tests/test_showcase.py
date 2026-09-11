@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -7,6 +8,11 @@ import pytest
 
 from content_pipeline import analytics, db
 from content_pipeline.showcase import build_showcase, generate_payloads
+
+
+REVIEWED_DASHBOARD_SHA256 = (
+    "85959bb5ac4c41535eb7c47e7d84c3fafaf3ef37afade87c7d9d633d400428bc"
+)
 
 
 def test_payload_generator_is_deterministic_and_contract_complete():
@@ -138,3 +144,18 @@ def test_showcase_exercises_success_failure_retry_and_lease_recovery(tmp_path: P
             encoding="utf-8-sig", newline=""
         ) as stream:
             assert next(csv.reader(stream))
+
+
+def test_reviewed_dashboard_matches_generator_bytes_and_sha256(tmp_path: Path):
+    result = build_showcase(tmp_path / "showcase", count=1000, seed=42)
+    generated = Path(result.dashboard).read_bytes()
+    reviewed = (
+        Path(__file__).resolve().parents[1]
+        / "docs"
+        / "assets"
+        / "pipeline-dashboard.svg"
+    ).read_bytes()
+
+    assert generated == reviewed
+    assert hashlib.sha256(generated).hexdigest() == REVIEWED_DASHBOARD_SHA256
+    assert hashlib.sha256(reviewed).hexdigest() == REVIEWED_DASHBOARD_SHA256

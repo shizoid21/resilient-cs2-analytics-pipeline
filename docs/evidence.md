@@ -23,7 +23,7 @@ data in this repository; none is presented as private production performance.
 | Data boundary | deterministic synthetic fixtures only |
 | Runtime network boundary | offline after installation; no FACEIT token required |
 | Release shape | standalone, history-free public case; not a mirror of the private repository |
-| Verification date | 2026-09-06 |
+| Verification date | 2026-09-11 |
 
 The Git commit is the authoritative source identity once the standalone
 repository is published. The live CI badge becomes meaningful after the first
@@ -47,8 +47,8 @@ Observed release-candidate results:
 
 | Check | Result |
 |---|---|
-| Public-boundary verifier | passed for 46 reviewed public files; required files and links present; no forbidden local paths, credential assignments, private keys, generated databases, or media |
-| Focused public test suite | **96 passed, 1 skipped** on Windows |
+| Public-boundary verifier | passed for 47 reviewed public files; required files and links present; no forbidden local paths, credential assignments, private keys, generated databases, or media |
+| Focused public test suite | **97 passed, 1 skipped** on Windows |
 | Deterministic showcase, seed 42 | **1,000** logical jobs; **924** published; **76** blocked by data-quality gates; **54** recovered by an actual successful retry; **34** expired attempts reclaimed |
 | Analytics output | **9** fixed-schema marts; 924 unique serving grains |
 | Artifact audit | **3,924** cataloged files present and SHA-256-correct |

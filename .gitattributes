@@ -1,0 +1,5 @@
+# Normalize text in the index while preserving platform-native working trees.
+* text=auto
+
+# The deterministic dashboard is verified byte-for-byte against LF-only output.
+docs/assets/pipeline-dashboard.svg text eol=lf
